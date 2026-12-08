@@ -93,7 +93,7 @@ export function useEnqueueSegmentEval() {
       qc.invalidateQueries({ queryKey: ["crm_segment_eval_queue", segmentId] });
       qc.invalidateQueries({ queryKey: ["crm_segments"] });
     },
-    onError: (err: any) => {
+    onError: (err: Error) => {
       toast.error(`Segment eval failed: ${err.message ?? "unknown error"}`);
     },
   });

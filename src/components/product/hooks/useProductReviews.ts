@@ -36,7 +36,7 @@ export function useProductReviews(productId: string | undefined) {
       });
       if (error) throw error;
 
-      return ((data ?? []) as any[]).map((r) => ({
+      return ((data ?? []) as Record<string, unknown>[]).map((r) => ({
         id: r.id,
         product_id: r.product_id,
         rating: r.rating,
