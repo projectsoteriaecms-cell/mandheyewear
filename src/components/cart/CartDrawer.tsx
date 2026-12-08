@@ -50,7 +50,7 @@ export const CartDrawer = () => {
   const editingItem = editingItemId ? cartItems.find(i => i.id === editingItemId) : null;
 
   const hasRxItems = cartItems.some(
-    (item) => (item as any).lens_type && (item as any).lens_type !== "frame_only"
+    (item) => item.lens_type && item.lens_type !== "frame_only"
   );
   const hasValidRx = activePrescriptions.length > 0;
 
@@ -148,20 +148,20 @@ export const CartDrawer = () => {
                       {item.product?.style || "Eyewear"}
                     </p>
                     <p className="font-bold text-accent mt-1">
-                      ₦{((item.product?.price || 0) + ((item as any).lens_price || 0)).toLocaleString()}
+                      ₦{((item.product?.price || 0) + (item.lens_price || 0)).toLocaleString()}
                     </p>
 
                     {/* Lens service sub-row */}
-                    {(item as any).lens_type && (item as any).lens_type !== "frame_only" ? (
+                    {item.lens_type && item.lens_type !== "frame_only" ? (
                       <div className="mt-1.5 flex items-center gap-1.5 rounded-md bg-primary/5 border border-primary/15 px-2 py-1.5">
                         <Eyeglasses weight="duotone" className="h-3.5 w-3.5 text-primary shrink-0" />
                         <div className="min-w-0 flex-1">
                           <p className="text-[11px] font-medium text-foreground leading-tight capitalize">
-                            {((item as any).lens_type as string).replace(/_/g, " ")} lenses
+                            {(item.lens_type as string).replace(/_/g, " ")} lenses
                           </p>
-                          {(item as any).lens_price > 0 ? (
+                          {item.lens_price > 0 ? (
                             <p className="text-[11px] text-accent font-semibold leading-tight">
-                              +₦{((item as any).lens_price as number).toLocaleString()}
+                              +₦{(item.lens_price as number).toLocaleString()}
                             </p>
                           ) : (
                             <p className="text-[11px] text-muted-foreground leading-tight">Included</p>

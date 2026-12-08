@@ -19,6 +19,7 @@ import {
   ALLOWED_FIELDS,
 } from "../rule-tree";
 import { compileRules as compile } from "../compile-rules";
+import { errorMessage } from "@/lib/supabase-errors";
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -27,8 +28,8 @@ function expectRejected(rules: unknown, fragment?: string) {
   if (fragment) {
     try {
       validateRuleTree(rules);
-    } catch (e: any) {
-      expect(e.message).toContain(fragment);
+    } catch (e) {
+      expect(errorMessage(e)).toContain(fragment);
     }
   }
 }

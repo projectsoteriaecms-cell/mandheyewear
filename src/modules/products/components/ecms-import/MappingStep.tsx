@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { AlertTriangle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import {
@@ -71,7 +72,7 @@ export const MappingStep = ({
                 </Select>
               </TableCell>
               <TableCell className="text-sm text-muted-foreground max-w-[200px] truncate">
-                {rawData[0]?.[header] || "—"}
+                {(rawData[0]?.[header] as ReactNode) || "—"}
               </TableCell>
             </TableRow>
           ))}

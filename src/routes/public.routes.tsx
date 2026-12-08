@@ -3,7 +3,7 @@ import { Route } from "react-router-dom";
 import { CircleNotch } from "@phosphor-icons/react";
 
 // Retry wrapper for lazy imports to handle stale chunk errors after deployments
-function lazyRetry<T extends { default: React.ComponentType<any> }>(importFn: () => Promise<T>) {
+function lazyRetry<T extends { default: React.ComponentType<never> }>(importFn: () => Promise<T>) {
   return lazy(() =>
     importFn().catch((err) => {
       const key = `chunk-retry:${importFn.toString()}`;

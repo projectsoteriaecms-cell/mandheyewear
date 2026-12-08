@@ -167,7 +167,7 @@ export const useFaceMesh = () => {
       };
 
       rafIdRef.current = requestAnimationFrame(detect);
-    } catch (err: any) {
+    } catch (err) {
       console.error("FaceLandmarker init error:", err);
       safeCleanup();
       if (err.name === "NotAllowedError") {

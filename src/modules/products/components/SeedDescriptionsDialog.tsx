@@ -27,8 +27,8 @@ interface Props {
 type EditableRow = {
   sku: string;
   product_id: string;
-  productPatch: Record<string, any>;
-  framePatch: Record<string, any>;
+  productPatch: Record<string, unknown>;
+  framePatch: Record<string, unknown>;
   skip: boolean;
   expanded: boolean;
 };
@@ -64,7 +64,7 @@ export const SeedDescriptionsDialog = ({ open, onOpenChange }: Props) => {
 
   const [source, setSource] = useState<SeedSource>("bundled");
   const [skipFilled, setSkipFilled] = useState(true);
-  const [uploadedPayload, setUploadedPayload] = useState<{ rich?: any; structured?: any } | null>(null);
+  const [uploadedPayload, setUploadedPayload] = useState<{ rich?: Record<string, unknown>; structured?: Record<string, unknown> } | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [dryRun, setDryRun] = useState<SeedDryRunResult | null>(null);
   const [rows, setRows] = useState<EditableRow[]>([]);
@@ -79,9 +79,9 @@ export const SeedDescriptionsDialog = ({ open, onOpenChange }: Props) => {
     const next: EditableRow[] = dryRun.changes
       .filter((c) => !c.skipped)
       .map((c) => {
-        const productPatch: Record<string, any> = {};
+        const productPatch: Record<string, unknown> = {};
         for (const [k, v] of Object.entries(c.productChanges)) productPatch[k] = v.to;
-        const framePatch: Record<string, any> = {};
+        const framePatch: Record<string, unknown> = {};
         for (const [k, v] of Object.entries(c.frameChanges)) framePatch[k] = v.to;
         return {
           sku: c.sku,
@@ -115,7 +115,7 @@ export const SeedDescriptionsDialog = ({ open, onOpenChange }: Props) => {
       if (file.name.toLowerCase().endsWith(".csv")) {
         const lines = text.split(/\r?\n/).filter(Boolean);
         const headers = lines[0].split(",").map((h) => h.trim());
-        const rich: Record<string, any> = {};
+        const rich: Record<string, unknown> = {};
         for (let i = 1; i < lines.length; i++) {
           const cells = lines[i].split(",");
           const row: Record<string, string> = {};
@@ -185,14 +185,14 @@ export const SeedDescriptionsDialog = ({ open, onOpenChange }: Props) => {
   const updateRow = (idx: number, patch: Partial<EditableRow>) => {
     setRows((prev) => prev.map((r, i) => (i === idx ? { ...r, ...patch } : r)));
   };
-  const updateProductField = (idx: number, key: string, value: any) => {
+  const updateProductField = (idx: number, key: string, value: unknown) => {
     setRows((prev) =>
       prev.map((r, i) =>
         i === idx ? { ...r, productPatch: { ...r.productPatch, [key]: value } } : r
       )
     );
   };
-  const updateFrameField = (idx: number, key: string, value: any) => {
+  const updateFrameField = (idx: number, key: string, value: unknown) => {
     setRows((prev) =>
       prev.map((r, i) =>
         i === idx ? { ...r, framePatch: { ...r.framePatch, [key]: value } } : r
@@ -311,7 +311,7 @@ export const SeedDescriptionsDialog = ({ open, onOpenChange }: Props) => {
                         {r.expanded && (
                           <div className="mt-3 grid gap-3">
                             {PRODUCT_TEXT_FIELDS.map((f) => {
-                              const val = r.productPatch[f.key];
+                              const val = r.productPatch[f.key] as number | string | null | undefined;
                               if (val === undefined) return null;
                               return (
                                 <div key={f.key} className="space-y-1">
@@ -337,7 +337,7 @@ export const SeedDescriptionsDialog = ({ open, onOpenChange }: Props) => {
                             {FRAME_TEXT_FIELDS.some((f) => r.framePatch[f.key] !== undefined) && (
                               <div className="grid grid-cols-2 gap-3">
                                 {FRAME_TEXT_FIELDS.map((f) => {
-                                  const val = r.framePatch[f.key];
+                                  const val = r.framePatch[f.key] as number | string | null | undefined;
                                   if (val === undefined) return null;
                                   return (
                                     <div key={f.key} className="space-y-1">
@@ -356,7 +356,7 @@ export const SeedDescriptionsDialog = ({ open, onOpenChange }: Props) => {
                             {FRAME_NUMBER_FIELDS.some((f) => r.framePatch[f.key] !== undefined) && (
                               <div className="grid grid-cols-3 gap-2 md:grid-cols-5">
                                 {FRAME_NUMBER_FIELDS.map((f) => {
-                                  const val = r.framePatch[f.key];
+                                  const val = r.framePatch[f.key] as number | string | null | undefined;
                                   if (val === undefined) return null;
                                   return (
                                     <div key={f.key} className="space-y-1">

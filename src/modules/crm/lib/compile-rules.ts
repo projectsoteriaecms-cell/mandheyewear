@@ -63,6 +63,16 @@ export interface CompiledFilter {
 
 // ── Core compiler ─────────────────────────────────────────────────────────────
 
+/** The PostgREST filter methods this compiler calls. Supabase's builder types are generic over the table, so only these are typed here. */
+interface FilterBuilder {
+  is(col: string, val: null): FilterBuilder;
+  not(col: string, op: string, val: unknown): FilterBuilder;
+  ilike(col: string, val: unknown): FilterBuilder;
+  in(col: string, vals: unknown[]): FilterBuilder;
+  filter(col: string, op: string, val: unknown): FilterBuilder;
+  or(filters: string): FilterBuilder;
+}
+
 function applyCondition<T extends ReturnType<SupabaseClient["from"]>>(
   query: T,
   node: ConditionNode,
@@ -71,27 +81,28 @@ function applyCondition<T extends ReturnType<SupabaseClient["from"]>>(
   const fieldDef = ALLOWED_FIELDS[node.field as keyof typeof ALLOWED_FIELDS];
   const col = fieldDef.column;
   const op = node.op;
+  const f = query as unknown as FilterBuilder;
 
   if (op === "is_null") {
     // PostgREST: col=is.null
-    return (negate ? (query as any).not(col, "is", null) : (query as any).is(col, null)) as T;
+    return (negate ? f.not(col, "is", null) : f.is(col, null)) as unknown as T;
   }
   if (op === "is_not_null") {
-    return (negate ? (query as any).is(col, null) : (query as any).not(col, "is", null)) as T;
+    return (negate ? f.is(col, null) : f.not(col, "is", null)) as unknown as T;
   }
   if (op === "ilike") {
-    return (negate ? (query as any).not(col, "ilike", node.value) : (query as any).ilike(col, node.value)) as T;
+    return (negate ? f.not(col, "ilike", node.value) : f.ilike(col, node.value)) as unknown as T;
   }
   if (op === "not_ilike") {
-    return (negate ? (query as any).ilike(col, node.value) : (query as any).not(col, "ilike", node.value)) as T;
+    return (negate ? f.ilike(col, node.value) : f.not(col, "ilike", node.value)) as unknown as T;
   }
   if (op === "in") {
     const arr = node.value as unknown[];
-    return (negate ? (query as any).not(col, "in", `(${arr.join(",")})`) : (query as any).in(col, arr)) as T;
+    return (negate ? f.not(col, "in", `(${arr.join(",")})`) : f.in(col, arr)) as unknown as T;
   }
   if (op === "not_in") {
     const arr = node.value as unknown[];
-    return (negate ? (query as any).in(col, arr) : (query as any).not(col, "in", `(${arr.join(",")})`)) as T;
+    return (negate ? f.in(col, arr) : f.not(col, "in", `(${arr.join(",")})`)) as unknown as T;
   }
 
   // Scalar comparisons: eq, neq, gt, gte, lt, lte
@@ -99,7 +110,7 @@ function applyCondition<T extends ReturnType<SupabaseClient["from"]>>(
   if (!pgOp) {
     throw new RuleValidationError(`No PostgREST mapping for operator "${op}"`, "op");
   }
-  return (negate ? (query as any).not(col, pgOp, node.value) : (query as any).filter(col, pgOp, node.value)) as T;
+  return (negate ? f.not(col, pgOp, node.value) : f.filter(col, pgOp, node.value)) as unknown as T;
 }
 
 function applyNode<T extends ReturnType<SupabaseClient["from"]>>(
@@ -133,7 +144,7 @@ function applyNode<T extends ReturnType<SupabaseClient["from"]>>(
     // For simplicity we chain nested groups as AND after the OR block
     const nestedGroups = node.conditions.filter((c) => c.type === "group");
 
-    let q = orParts.length > 0 ? (query as any).or(orParts.join(",")) : query;
+    let q = orParts.length > 0 ? (query as unknown as FilterBuilder).or(orParts.join(",")) : query;
     for (const ng of nestedGroups) {
       q = applyNode(q as T, ng);
     }
@@ -143,7 +154,7 @@ function applyNode<T extends ReturnType<SupabaseClient["from"]>>(
   // AND: just chain each condition
   let q = query;
   for (const child of node.conditions) {
-    q = applyNode(q as T, child) as T;
+    q = applyNode(q as T, child) as unknown as T;
   }
   return q as T;
 }

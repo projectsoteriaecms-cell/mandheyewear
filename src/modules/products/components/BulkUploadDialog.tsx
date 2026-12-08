@@ -1,3 +1,4 @@
+import type { Tables } from "@/integrations/supabase/types";
 import { useState, useCallback } from "react";
 import {
   Dialog,
@@ -188,7 +189,7 @@ export const BulkUploadDialog = ({
           cost_price: p.cost_price ?? null,
           description: p.description ?? null,
           unit: p.unit ?? "Item",
-          item_type: p.item_type as any ?? "frames",
+          item_type: (p.item_type ?? "frames") as Tables<"products">["item_type"],
           color: p.color ?? null,
           material: p.material ?? null,
           style: p.style ?? null,

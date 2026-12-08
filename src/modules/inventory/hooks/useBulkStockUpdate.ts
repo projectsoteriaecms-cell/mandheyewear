@@ -51,7 +51,7 @@ export const parseStockExcel = async (file: File): Promise<ParsedStockData> => {
     const workbook = new ExcelJS.Workbook();
     const fileName = file.name.toLowerCase();
     if (fileName.endsWith(".csv")) {
-      await workbook.csv.read(new Blob([arrayBuffer]).stream() as any);
+      await workbook.csv.read(new Blob([arrayBuffer]).stream() as unknown as Parameters<typeof workbook.csv.read>[0]);
     } else {
       await workbook.xlsx.load(arrayBuffer);
     }

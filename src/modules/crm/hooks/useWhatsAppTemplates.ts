@@ -116,7 +116,7 @@ export function useUpdateWhatsAppTemplate() {
   return useMutation({
     mutationFn: async (input: UpdateWhatsAppTemplateInput) => {
       const { id, ...updates } = input;
-      const patch: Record<string, any> = {};
+      const patch: Record<string, unknown> = {};
 
       if (updates.name !== undefined) patch.name = updates.name;
       if (updates.description !== undefined) patch.description = updates.description;

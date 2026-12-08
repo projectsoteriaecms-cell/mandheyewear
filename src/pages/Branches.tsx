@@ -38,7 +38,7 @@ function parseHours(label: string | null | undefined): { open: string; close: st
 function buildOpeningHours(branch: Branch): string[] {
   const specs: string[] = [];
   (Object.keys(DAY_MAP) as Array<keyof typeof DAY_MAP>).forEach((key) => {
-    const raw = (branch as any)[`hours_${key}`] as string | null;
+    const raw = branch[`hours_${key}`] as string | null;
     if (!raw || /closed/i.test(raw)) return;
     const parsed = parseHours(raw);
     if (!parsed) return;

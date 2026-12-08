@@ -41,8 +41,8 @@ export const PromoSlideshow = () => {
 
       if (!error && curated && curated.length > 0) {
         return curated
-          .filter((item: any) => item.product && isValidProduct(item.product))
-          .map((item: any) => ({
+          .filter((item) => item.product && isValidProduct(item.product))
+          .map((item) => ({
             id: item.product.id,
             name: item.product.name,
             brand: item.product.brand,

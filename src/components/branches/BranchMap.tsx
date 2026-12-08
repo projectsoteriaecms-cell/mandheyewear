@@ -24,8 +24,8 @@ export const BranchMap = ({ branch }: BranchMapProps) => {
   }
 
   // Use coordinates if available, otherwise fall back to address search
-  const lat = (branch as any).latitude;
-  const lng = (branch as any).longitude;
+  const lat = branch.latitude;
+  const lng = branch.longitude;
 
   let mapSrc: string;
   if (lat && lng) {

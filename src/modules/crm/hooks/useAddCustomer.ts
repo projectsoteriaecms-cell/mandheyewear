@@ -38,7 +38,7 @@ export function useAddCustomer() {
       queryClient.invalidateQueries({ queryKey: ["crm_contact_stats"] });
     },
 
-    onError: (error: any) => {
+    onError: (error: Error) => {
       console.error("Add customer error:", error);
     },
   });

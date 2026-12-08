@@ -41,7 +41,7 @@ export function transformRowToProduct(
         product.brand = strValue;
         break;
 
-      case "brand_line":
+      case "brand_line": {
         const brandLine = normalizeBrandLine(strValue);
         if (brandLine) {
           product.brand_line = brandLine;
@@ -55,8 +55,9 @@ export function transformRowToProduct(
           product.brand_line = "soteria_medical";
         }
         break;
+      }
 
-      case "price":
+      case "price": {
         const price = parsePrice(value);
         if (price !== null) {
           product.price = price;
@@ -69,19 +70,21 @@ export function transformRowToProduct(
           });
         }
         break;
+      }
 
-      case "cost_price":
+      case "cost_price": {
         const costPrice = parsePrice(value);
         if (costPrice !== null) {
           product.cost_price = costPrice;
         }
         break;
+      }
 
       case "unit":
         product.unit = strValue;
         break;
 
-      case "item_type":
+      case "item_type": {
         const itemType = normalizeItemType(strValue);
         if (itemType) {
           product.item_type = itemType;
@@ -95,6 +98,7 @@ export function transformRowToProduct(
           product.item_type = "other";
         }
         break;
+      }
 
       case "description":
         product.description = strValue;
@@ -118,12 +122,13 @@ export function transformRowToProduct(
         product.gender = strValue.toLowerCase();
         break;
 
-      case "dimensions":
+      case "dimensions": {
         const dims = parseDimensions(strValue);
         if (dims.lens_width) frameAttrs.lens_width = dims.lens_width;
         if (dims.bridge_size) frameAttrs.bridge_size = dims.bridge_size;
         if (dims.temple_length) frameAttrs.temple_length = dims.temple_length;
         break;
+      }
 
       case "model_code":
         frameAttrs.model_code = strValue;
@@ -133,20 +138,23 @@ export function transformRowToProduct(
         frameAttrs.frame_shape = strValue;
         break;
 
-      case "reorder_level":
+      case "reorder_level": {
         const reorderLevel = parseInt(strValue, 10);
         if (!isNaN(reorderLevel)) product.reorder_level = reorderLevel;
         break;
+      }
 
-      case "reorder_quantity":
+      case "reorder_quantity": {
         const reorderQty = parseInt(strValue, 10);
         if (!isNaN(reorderQty)) product.reorder_quantity = reorderQty;
         break;
+      }
 
-      case "lead_time_days":
+      case "lead_time_days": {
         const leadTime = parseInt(strValue, 10);
         if (!isNaN(leadTime)) product.lead_time_days = leadTime;
         break;
+      }
     }
   });
 

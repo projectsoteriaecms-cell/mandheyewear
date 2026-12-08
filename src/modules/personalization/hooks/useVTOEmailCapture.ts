@@ -125,7 +125,7 @@ export const useVTOEmailCapture = () => {
           if (emailError) {
             console.error("Error sending VTO email:", emailError);
             // Check for circuit-open 503 — show a service-issue message, not a user error
-            const isCircuitOpen = (emailError as any)?.context?.circuitOpen === true;
+            const isCircuitOpen = emailError?.context?.circuitOpen === true;
             // Logged-in users never see the capture modal (initiateCapture
             // skips it and captures silently) -- for them this toast IS the
             // entire UI, so it must describe a real next step. Guests DO see

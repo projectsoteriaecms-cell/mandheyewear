@@ -276,7 +276,7 @@ export const FaceMeshCanvas = ({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (canvas) {
-      (canvas as any).__captureSnapshot = () => captureSnapshot(canvas);
+      Object.assign(canvas, { __captureSnapshot: () => captureSnapshot(canvas) });
     }
   }, [captureSnapshot]);
 

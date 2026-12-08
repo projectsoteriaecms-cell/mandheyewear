@@ -90,13 +90,13 @@ const useAdminOrders = () => {
 
       if (error) throw error;
 
-      return (orders || []).map((o: any) => ({
+      return (orders || []).map((o) => ({
         ...o,
         has_rx_items: o.order_items?.some(
-          (i: any) => i.lens_type && i.lens_type !== "frame_only"
+          (i) => i.lens_type && i.lens_type !== "frame_only"
         ) ?? false,
         needs_fitting: o.order_items?.some(
-          (i: any) => i.requires_fitting && !i.fitting_booked
+          (i) => i.requires_fitting && !i.fitting_booked
         ) ?? false,
       })) as OrderRow[];
     },

@@ -4,7 +4,7 @@ export type Step = "upload" | "mapping" | "preview" | "options" | "importing" | 
 
 export interface ImportState {
   file: File | null;
-  rawData: Record<string, any>[];
+  rawData: Record<string, unknown>[];
   headers: string[];
   columnMappings: Record<string, string>;
   parsedProducts: ParsedProduct[];
@@ -32,7 +32,7 @@ export interface MappingStepProps extends StepProps {
 
 export interface PreviewStepProps extends StepProps {
   onToggleShowErrors: (show: boolean) => void;
-  previewProducts: Record<string, any>[];
+  previewProducts: Record<string, unknown>[];
 }
 
 export interface OptionsStepProps extends StepProps {

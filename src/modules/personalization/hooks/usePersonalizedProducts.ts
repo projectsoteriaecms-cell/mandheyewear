@@ -56,7 +56,7 @@ export const usePersonalizedProducts = () => {
   const hasPreferences = preferences && Object.keys(preferences).length > 0;
   const hasMeasurements = faceDimensions && Object.keys(faceDimensions).length > 0;
 
-  const frameShapes = preferences?.frameShape || (preferences as any)?.frameStyle || [];
+  const frameShapes = preferences?.frameShape || (preferences as unknown as { frameStyle?: string[] } | null)?.frameStyle || [];
   const materials = preferences?.material || [];
 
   const scoredProducts = useMemo(() => {

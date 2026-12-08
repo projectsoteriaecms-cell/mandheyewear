@@ -22,10 +22,19 @@ const RLS_CODES = new Set(["42501", "PGRST301", "PGRST302", "PGRST116"]);
 // PostgREST / HTTP codes that are transient
 const TRANSIENT_CODES = new Set(["PGRST000", "503", "504", "ETIMEDOUT"]);
 
+/** The fields of a Supabase/PostgREST error object that this classifier reads. */
+interface SbErrorFields {
+  code?: string;
+  status?: string;
+  message?: string;
+  details?: string;
+}
+
 export function classifySbError(err: unknown): ClassifiedError {
   // Supabase client errors have { code, message, details, hint }
-  const code: string = (err as any)?.code ?? (err as any)?.status ?? "";
-  const msg: string  = (err as any)?.message ?? String(err ?? "Unknown error");
+  const fields = (err ?? {}) as SbErrorFields;
+  const code: string = fields.code ?? fields.status ?? "";
+  const msg: string  = fields.message ?? String(err ?? "Unknown error");
 
   const isRls      = RLS_CODES.has(code) || /row.level security|insufficient privilege|permission denied/i.test(msg);
   const isTransient = TRANSIENT_CODES.has(code) || /network|timeout|fetch/i.test(msg);
@@ -55,7 +64,7 @@ export function classifySbError(err: unknown): ClassifiedError {
   if (code === "23505") {
     return {
       title:  "Duplicate entry",
-      detail: (err as any)?.details ?? "This record already exists.",
+      detail: fields.details ?? "This record already exists.",
       isRls:      false,
       isTransient: false,
       raw:    err,
@@ -66,7 +75,7 @@ export function classifySbError(err: unknown): ClassifiedError {
   if (code === "23503") {
     return {
       title:  "Related record not found",
-      detail: (err as any)?.details ?? "A required related record no longer exists.",
+      detail: fields.details ?? "A required related record no longer exists.",
       isRls:      false,
       isTransient: false,
       raw:    err,
@@ -80,4 +89,18 @@ export function classifySbError(err: unknown): ClassifiedError {
     isTransient: false,
     raw:    err,
   };
+}
+
+/**
+ * Reads a human-readable message from any thrown value: an Error, a
+ * Supabase/PostgREST error object, or a plain string.
+ */
+export function errorMessage(err: unknown, fallback = "Unknown error"): string {
+  if (err instanceof Error) return err.message || fallback;
+  if (typeof err === "string") return err || fallback;
+  if (typeof err === "object" && err !== null && "message" in err) {
+    const message = (err as { message: unknown }).message;
+    if (typeof message === "string" && message) return message;
+  }
+  return fallback;
 }

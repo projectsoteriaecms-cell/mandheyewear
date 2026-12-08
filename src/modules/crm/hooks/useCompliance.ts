@@ -51,12 +51,12 @@ export interface GdprExportData {
     full_name: string | null;
     phone: string | null;
     lifetime_value: number;
-    [key: string]: any;
+    [key: string]: unknown;
   };
-  consent_history: any[];
-  suppression_history: any[];
-  campaign_sends: any[];
-  access_logs: any[];
+  consent_history: unknown[];
+  suppression_history: unknown[];
+  campaign_sends: unknown[];
+  access_logs: unknown[];
 }
 
 // ── useConsentHistory — fetch consent changes for a contact ────────────────

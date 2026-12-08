@@ -4,6 +4,19 @@ import { Progress } from "@/components/ui/progress";
 import { ArrowsClockwise, Package, Trash } from "@phosphor-icons/react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
+import { errorMessage } from "@/lib/supabase-errors";
+
+/** Response shape of the cleanup-brand-packaging function. */
+type CleanupResult = {
+  error?: string;
+  packagingRemoved?: number;
+  primaryFixed?: number;
+  storageDeleted?: number;
+  errors?: unknown[];
+};
+
+/** Response shape of the generate-product-image function. */
+type GenerateResult = { succeeded?: number; results?: { error?: string }[] } | null;
 import { LUXURY_BRANDS } from "../lib/brand-classification";
 import {
   AlertDialog,
@@ -86,7 +99,7 @@ export const BulkPackagingFixButton = () => {
           );
 
           if (fnError) throw fnError;
-          const result = data as any;
+          const result = data as GenerateResult;
 
           if (result?.succeeded === 1) {
             allResults.push({ productId: product.id, sku: product.sku, brand: product.brand || "", success: true });
@@ -100,14 +113,14 @@ export const BulkPackagingFixButton = () => {
               error: result?.results?.[0]?.error || "Unknown error",
             });
           }
-        } catch (err: any) {
+        } catch (err) {
           failCount++;
           allResults.push({
             productId: product.id,
             sku: product.sku,
             brand: product.brand || "",
             success: false,
-            error: err?.message || "Network error",
+            error: errorMessage(err, "Network error"),
           });
         }
 
@@ -121,8 +134,8 @@ export const BulkPackagingFixButton = () => {
 
       const successCount = affected.length - failCount;
       toast.success(`Packaging fix complete: ${successCount} succeeded, ${failCount} failed`);
-    } catch (err: any) {
-      toast.error("Failed to start packaging fix: " + (err?.message || "Unknown error"));
+    } catch (err) {
+      toast.error("Failed to start packaging fix: " + errorMessage(err));
     } finally {
       setIsRunning(false);
     }
@@ -141,7 +154,7 @@ export const BulkPackagingFixButton = () => {
 
       if (error) throw error;
 
-      const result = data as any;
+      const result = data as CleanupResult;
       if (result.error) throw new Error(result.error);
 
       toast.success(
@@ -152,8 +165,8 @@ export const BulkPackagingFixButton = () => {
       if (result.errors?.length) {
         console.warn("Cleanup errors:", result.errors);
       }
-    } catch (err: any) {
-      toast.error("Cleanup failed: " + (err?.message || "Unknown error"));
+    } catch (err) {
+      toast.error("Cleanup failed: " + errorMessage(err));
     } finally {
       setIsCleaningUp(false);
     }
