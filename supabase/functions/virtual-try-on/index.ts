@@ -446,7 +446,7 @@ serve(async (req) => {
     // 2) If it is rate-limited (429) or has a transient 5xx, fall back to Lovable AI gateway
 
     let generated: GeneratedTryOn | null = null;
-    let lastErr: { status: number; error: string } | null = null;
+    const lastErr: { status: number; error: string } | null = null;
 
     if (!GEMINI_API_KEY) {
       return json({ success: false, error: "AI service not configured. Please contact support." }, 500);
