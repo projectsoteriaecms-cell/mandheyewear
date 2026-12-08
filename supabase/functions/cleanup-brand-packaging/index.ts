@@ -80,7 +80,7 @@ Deno.serve(async (req) => {
         }
         
         let newImageUrl = product.image_url;
-        let newAdditional = images;
+        const newAdditional = images;
 
         // Fix primary image: if image_url is AI-generated (.webp), swap with original or first gallery image
         if (product.image_url && isAiGenerated(product.image_url)) {

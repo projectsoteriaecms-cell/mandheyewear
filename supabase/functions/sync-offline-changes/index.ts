@@ -41,8 +41,6 @@ Deno.serve(async (req: Request) => {
     // Create Supabase client with user's auth
     const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
     const supabaseAnonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-    
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const supabase = createClient(supabaseUrl, supabaseAnonKey, {
       global: { headers: { Authorization: authHeader } },
     });
@@ -107,7 +105,6 @@ Deno.serve(async (req: Request) => {
   }
 });
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 async function processOperation(
   supabase: SupabaseClient<any, any, any>,
   userId: string,
