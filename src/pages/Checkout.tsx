@@ -100,7 +100,7 @@ const Checkout = () => {
 
   // Prescription gate
   const hasRxItems = cartItems.some(
-    (item) => (item as any).lens_type && (item as any).lens_type !== "frame_only"
+    (item) => item.lens_type && item.lens_type !== "frame_only"
   );
   const hasValidRx = activePrescriptions.length > 0;
 
@@ -249,19 +249,19 @@ const Checkout = () => {
                 product_id:       item.product_id,
                 quantity:         item.quantity,
                 // Total price per unit (frame + lens)
-                price:            (item.product?.price || 0) + ((item as any).lens_price || 0),
+                price:            (item.product?.price || 0) + (item.lens_price || 0),
                 frame_price:      item.product?.price || 0,
                 // Lens fulfilment columns — passed through so the edge function
                 // can write them if it supports extra fields
-                lens_type:        (item as any).lens_type        ?? null,
-                lens_index:       (item as any).lens_index       ?? null,
-                lens_coatings:    (item as any).lens_coatings    ?? null,
-                lens_price:       (item as any).lens_price       ?? 0,
-                prescription_id:  (item as any).prescription_id  ?? null,
-                prescription_data: (item as any).prescription_data ?? null,
-                requires_fitting: (item as any).requires_fitting ?? false,
-                fitting_booked:   (item as any).fitting_booked   ?? false,
-                frame_only: (item as any).lens_type == null || (item as any).lens_type === "frame_only",
+                lens_type:        item.lens_type        ?? null,
+                lens_index:       item.lens_index       ?? null,
+                lens_coatings:    item.lens_coatings    ?? null,
+                lens_price:       item.lens_price       ?? 0,
+                prescription_id:  item.prescription_id  ?? null,
+                prescription_data: item.prescription_data ?? null,
+                requires_fitting: item.requires_fitting ?? false,
+                fitting_booked:   item.fitting_booked   ?? false,
+                frame_only: item.lens_type == null || item.lens_type === "frame_only",
               })),
               shipping_address: shippingAddress,
               delivery_instructions: additionalInfo || undefined,
@@ -310,7 +310,7 @@ const Checkout = () => {
               // function already wrote them. Non-blocking — order flow
               // continues even if this fails.
               const rxItems = cartItems.filter(
-                (ci) => (ci as any).lens_type && (ci as any).lens_type !== "frame_only"
+                (ci) => ci.lens_type && ci.lens_type !== "frame_only"
               );
               if (rxItems.length > 0 && verifyData.order_id) {
                 Promise.allSettled(
@@ -318,17 +318,17 @@ const Checkout = () => {
                     supabase
                       .from("order_items")
                       .update({
-                        lens_type:         (ci as any).lens_type,
-                        lens_index:        (ci as any).lens_index        ?? null,
-                        lens_coatings:     (ci as any).lens_coatings     ?? null,
-                        lens_price:        (ci as any).lens_price        ?? 0,
-                        prescription_id:   (ci as any).prescription_id   ?? null,
-                        prescription_data: (ci as any).prescription_data ?? null,
-                        requires_fitting:  (ci as any).requires_fitting  ?? false,
-                        fitting_booked:    (ci as any).fitting_booked    ?? false,
+                        lens_type:         ci.lens_type,
+                        lens_index:        ci.lens_index        ?? null,
+                        lens_coatings:     ci.lens_coatings     ?? null,
+                        lens_price:        ci.lens_price        ?? 0,
+                        prescription_id:   ci.prescription_id   ?? null,
+                        prescription_data: ci.prescription_data ?? null,
+                        requires_fitting:  ci.requires_fitting  ?? false,
+                        fitting_booked:    ci.fitting_booked    ?? false,
                         frame_only:        false,
                         price_at_purchase:
-                          (ci.product?.price || 0) + ((ci as any).lens_price || 0),
+                          (ci.product?.price || 0) + (ci.lens_price || 0),
                       })
                       .eq("order_id", verifyData.order_id)
                       .eq("product_id", ci.product_id)

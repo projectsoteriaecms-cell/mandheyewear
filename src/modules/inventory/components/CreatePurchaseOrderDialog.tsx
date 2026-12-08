@@ -99,7 +99,7 @@ export const CreatePurchaseOrderDialog = ({
     if (product) {
       form.setValue(`items.${index}.product_id`, productId);
       // Use cost_price if available, otherwise use price
-      const cost = (product as any).cost_price || product.price * 0.6; // Assume 40% margin if no cost
+      const cost = product.cost_price || product.price * 0.6; // Assume 40% margin if no cost
       form.setValue(`items.${index}.unit_cost`, cost);
     }
   };

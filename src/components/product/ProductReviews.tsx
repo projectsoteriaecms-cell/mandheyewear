@@ -91,7 +91,7 @@ function ReviewCard({ review, isOwn, onDelete }: { review: ProductReview; isOwn:
           </div>
           <div>
             <p className="text-sm font-medium leading-tight">
-              {(review.profiles as any)?.full_name || "Customer"}
+              {review.profiles?.full_name || "Customer"}
             </p>
             <div className="flex items-center gap-2 mt-0.5">
               <Stars rating={review.rating} size="xs" />

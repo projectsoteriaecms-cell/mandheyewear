@@ -308,11 +308,11 @@ const ProductDetail = () => {
           </div>
 
           {/* Rich Description (HTML) — below the fold */}
-          {(product as any).description_html && (
+          {product.description_html && (
             <div className="mb-8 lg:mb-12">
               <h2 className="text-xl font-display font-bold text-foreground mb-4">Product Details</h2>
               <ProductDescription
-                descriptionHtml={(product as any).description_html}
+                descriptionHtml={product.description_html}
                 description={product.description}
               />
             </div>

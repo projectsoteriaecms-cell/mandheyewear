@@ -143,7 +143,7 @@ export const EditProductDialog = ({
         item_type: product.item_type || "frames",
         price: product.price,
         cost_price: product.cost_price || 0,
-        tagline: (product as any).tagline || "",
+        tagline: product.tagline || "",
         description: product.description || "",
         color: product.color || "",
         material: product.material || "",
@@ -161,7 +161,7 @@ export const EditProductDialog = ({
       });
       setPrimaryImage(product.image_url);
       setAdditionalImages(product.additional_images || []);
-      setDescriptionHtml((product as any).description_html || null);
+      setDescriptionHtml(product.description_html || null);
     }
   }, [product, form]);
 
@@ -182,8 +182,8 @@ export const EditProductDialog = ({
           .eq("id", product.id)
           .single();
         if (updated) {
-          setDescriptionHtml((updated as any).description_html);
-          form.setValue("description", (updated as any).description || "");
+          setDescriptionHtml(updated.description_html);
+          form.setValue("description", updated.description || "");
         }
       } else {
         toast.error(data?.results?.[0]?.error || "Failed to generate description");

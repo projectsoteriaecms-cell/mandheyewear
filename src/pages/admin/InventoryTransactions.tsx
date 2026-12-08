@@ -144,15 +144,15 @@ const InventoryTransactions = () => {
                           <TableCell>
                             <div>
                               <p className="font-medium">
-                                {(tx.product as any)?.name ?? "Unknown"}
+                                {tx.product?.name ?? "Unknown"}
                               </p>
                               <p className="text-xs text-muted-foreground">
-                                {(tx.product as any)?.sku ?? "—"}
+                                {tx.product?.sku ?? "—"}
                               </p>
                             </div>
                           </TableCell>
                           <TableCell>
-                            {(tx.branch as any)?.name ?? "Unknown"}
+                            {tx.branch?.name ?? "Unknown"}
                           </TableCell>
                           <TableCell className="text-right font-mono">
                             {tx.quantity_before}

@@ -130,8 +130,8 @@ const Eyewear = () => {
         if (priceSort === "low-high") return a.price - b.price;
         if (priceSort === "high-low") return b.price - a.price;
         if (priceSort === "newest") {
-          return new Date((b as any).created_at || 0).getTime() -
-                 new Date((a as any).created_at || 0).getTime();
+          return new Date(b.created_at || 0).getTime() -
+                 new Date(a.created_at || 0).getTime();
         }
 
         // Default ("featured") and "trending": highest tier first within each image group

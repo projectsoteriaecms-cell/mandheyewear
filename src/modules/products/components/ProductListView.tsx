@@ -93,9 +93,9 @@ export const ProductListView = ({
 
             {/* Badges Row */}
             <div className="flex items-center gap-2 mt-2 flex-wrap">
-              {(product as any).brand ? (
+              {product.brand ? (
                 <Badge variant="outline" className="text-xs">
-                  {(product as any).brand}
+                  {product.brand}
                 </Badge>
               ) : (
                 <Badge variant="outline" className="text-xs">
@@ -103,20 +103,20 @@ export const ProductListView = ({
                 </Badge>
               )}
               
-              {(product as any).price_tier && (
+              {product.price_tier && (
                 <Badge
                   variant="outline"
                   className={`text-xs ${
-                    (product as any).price_tier === "luxury"
+                    product.price_tier === "luxury"
                       ? "border-amber-500 text-amber-600"
-                      : (product as any).price_tier === "premium"
+                      : product.price_tier === "premium"
                       ? "border-purple-500 text-purple-600"
-                      : (product as any).price_tier === "standard"
+                      : product.price_tier === "standard"
                       ? "border-blue-500 text-blue-600"
                       : "border-gray-400 text-gray-500"
                   }`}
                 >
-                  {(product as any).price_tier}
+                  {product.price_tier}
                 </Badge>
               )}
 

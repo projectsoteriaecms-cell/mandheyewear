@@ -173,15 +173,15 @@ const StockAdjustments = () => {
                           <TableCell>
                             <div>
                               <p className="font-medium">
-                                {(adjustment.product as any)?.name ?? "Unknown"}
+                                {adjustment.product?.name ?? "Unknown"}
                               </p>
                               <p className="text-xs text-muted-foreground">
-                                {(adjustment.product as any)?.sku ?? "—"}
+                                {adjustment.product?.sku ?? "—"}
                               </p>
                             </div>
                           </TableCell>
                           <TableCell>
-                            {(adjustment.branch as any)?.name ?? "Unknown"}
+                            {adjustment.branch?.name ?? "Unknown"}
                           </TableCell>
                           <TableCell className="text-right font-mono">
                             {adjustment.quantity_before}

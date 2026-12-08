@@ -41,8 +41,8 @@ export const OrderSummary = ({
       <div className="space-y-3 max-h-64 overflow-y-auto">
         {cartItems.map((item) => {
           const framePrice = item.product?.price || 0;
-          const lensPrice = (item as any).lens_price || 0;
-          const lensType = (item as any).lens_type as string | undefined;
+          const lensPrice = item.lens_price || 0;
+          const lensType = item.lens_type as string | undefined;
           const hasLens = lensType && lensType !== "frame_only";
           const itemTotal = (framePrice + lensPrice) * item.quantity;
 
