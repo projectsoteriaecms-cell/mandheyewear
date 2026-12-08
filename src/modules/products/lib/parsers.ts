@@ -12,7 +12,7 @@ export function parseDimensions(dimString: string): ParsedDimensions {
   const cleaned = dimString.trim().toLowerCase();
 
   // Pattern 1: "52-18-145" or "52/18/145"
-  const dashSlashPattern = /^(\d+)\s*[-\/]\s*(\d+)\s*[-\/]\s*(\d+)$/;
+  const dashSlashPattern = /^(\d+)\s*[-/]\s*(\d+)\s*[-/]\s*(\d+)$/;
   const dashSlashMatch = cleaned.match(dashSlashPattern);
   if (dashSlashMatch) {
     return {
