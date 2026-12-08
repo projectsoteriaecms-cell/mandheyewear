@@ -1,3 +1,4 @@
+import type { Tables } from "@/integrations/supabase/types";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import * as z from "zod";
@@ -126,7 +127,7 @@ export const CreateProductDialog = ({
       external_id: data.external_id || null,
       brand: data.brand || null,
       brand_line: data.brand_line,
-      item_type: data.item_type as any,
+      item_type: data.item_type as Tables<"products">["item_type"],
       price: data.price,
       cost_price: data.cost_price || null,
       description: data.description || null,

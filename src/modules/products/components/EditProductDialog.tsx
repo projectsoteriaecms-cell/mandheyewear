@@ -1,3 +1,4 @@
+import type { Tables } from "@/integrations/supabase/types";
 import { useEffect, useState, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -242,10 +243,10 @@ export const EditProductDialog = ({
       name: data.name,
       sku: data.sku,
       brand_line: data.brand_line,
-      item_type: data.item_type as any,
+      item_type: data.item_type as Tables<"products">["item_type"],
       price: data.price,
       cost_price: data.cost_price || null,
-      ...({ tagline: data.tagline || null } as any),
+      ...{ tagline: data.tagline || null },
       description: data.description || null,
       color: data.color || null,
       material: data.material || null,
