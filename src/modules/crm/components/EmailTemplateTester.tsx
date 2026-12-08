@@ -448,7 +448,7 @@ export function EmailTemplateTester() {
       const token = sessionData?.session?.access_token;
 
       let endpoint = "";
-      let body: Record<string, any> = {};
+      let body: Record<string, unknown> = {};
 
       switch (selectedTemplate) {
         case "welcome":

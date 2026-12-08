@@ -39,7 +39,7 @@ export function CampaignSearchFilter({
       </div>
 
       <div className="flex gap-2">
-        <Select value={dateFilter} onValueChange={(value: any) => onDateFilterChange(value)}>
+        <Select value={dateFilter} onValueChange={(value: "all" | "month" | "week") => onDateFilterChange(value)}>
           <SelectTrigger className="w-[140px]">
             <SelectValue />
           </SelectTrigger>

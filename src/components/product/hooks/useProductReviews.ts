@@ -120,7 +120,7 @@ export function useSubmitReview() {
       qc.invalidateQueries({ queryKey: ["product-reviews", vars.productId] });
       qc.invalidateQueries({ queryKey: ["user-review", vars.productId] });
     },
-    onError: (err: any) => {
+    onError: (err) => {
       toast.error(err.message || "Failed to submit review");
     },
   });

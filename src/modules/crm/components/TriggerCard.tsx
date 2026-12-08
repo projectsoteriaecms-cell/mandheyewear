@@ -63,7 +63,7 @@ export function TriggerCard({ trigger }: Props) {
             {trigger.name}
           </h3>
           <p className="mt-0.5 text-xs text-muted-foreground">
-            {triggerTypeLabel(trigger.trigger_type as any)} ·{" "}
+            {triggerTypeLabel(trigger.trigger_type)} ·{" "}
             {trigger.threshold_days} days
           </p>
         </div>

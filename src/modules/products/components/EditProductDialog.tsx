@@ -38,6 +38,7 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import type { Database } from "@/integrations/supabase/types";
+import { errorMessage } from "@/lib/supabase-errors";
 
 type Product = Database["public"]["Tables"]["products"]["Row"];
 
@@ -188,8 +189,8 @@ export const EditProductDialog = ({
       } else {
         toast.error(data?.results?.[0]?.error || "Failed to generate description");
       }
-    } catch (err: any) {
-      toast.error(err.message || "Failed to generate description");
+    } catch (err) {
+      toast.error(errorMessage(err, "Failed to generate description"));
     } finally {
       setIsGeneratingDesc(false);
     }

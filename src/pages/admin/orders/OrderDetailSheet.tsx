@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { format, parseISO } from "date-fns";
 import { supabase } from "@/integrations/supabase/client";
+import type { Tables } from "@/integrations/supabase/types";
 import {
   Sheet,
   SheetContent,
@@ -65,6 +66,30 @@ function StatusPill({ label, status }: { label: string; status: string }) {
 
 // ── prescription row ──────────────────────────────────────────────────────────
 
+/** An order item as selected by the order query (with its product joined). */
+type OrderItemRow = Pick<
+  Tables<"order_items">,
+  | "id" | "quantity" | "price_at_purchase" | "lens_type" | "lens_price" | "lens_index"
+  | "lens_coatings" | "frame_only" | "requires_fitting" | "fitting_booked"
+  | "prescription_id" | "prescription_data"
+> & {
+  product: { id: string; name: string; image_url: string | null; sku: string; price: number } | null;
+};
+
+/** The prescription snapshot stored on an order item. */
+interface RxData {
+  right_eye?: EyeData | null;
+  left_eye?: EyeData | null;
+  pd_distance?: number | null;
+  pd_right?: number | null;
+  pd_left?: number | null;
+  prescriber_name?: string | null;
+  issued_date?: string | null;
+}
+
+/** Shipping address stored as JSON on the order. */
+type ShippingAddress = Record<string, string | undefined>;
+
 interface EyeData {
   sph?: number | null;
   cyl?: number | null;
@@ -90,9 +115,9 @@ function EyeRow({ label, data }: { label: string; data: EyeData | null }) {
 
 // ── dispensing card (one per Rx item) ─────────────────────────────────────────
 
-function DispensingCard({ item }: { item: any }) {
+function DispensingCard({ item }: { item: OrderItemRow }) {
   const lensType = item.lens_type as string;
-  const rxData = item.prescription_data as any;
+  const rxData = item.prescription_data as unknown as RxData | null;
   const rxSnap = rxData
     ? {
         right_eye: rxData.right_eye ?? null,
@@ -245,11 +270,11 @@ export function OrderDetailSheet({ orderId, onClose }: Props) {
     enabled: !!orderId,
   });
 
-  const shippingAddr = (order?.shipping_address as any) ?? {};
+  const shippingAddr = (order?.shipping_address as ShippingAddress | null) ?? {};
   const rxItems = (order?.order_items ?? []).filter(
-    (i: any) => i.lens_type && i.lens_type !== "frame_only"
+    (i: OrderItemRow) => i.lens_type && i.lens_type !== "frame_only"
   );
-  const needsFitting = rxItems.some((i: any) => i.requires_fitting && !i.fitting_booked);
+  const needsFitting = rxItems.some((i: OrderItemRow) => i.requires_fitting && !i.fitting_booked);
 
   return (
     <Sheet open={!!orderId} onOpenChange={(open) => !open && onClose()}>
@@ -300,7 +325,7 @@ export function OrderDetailSheet({ orderId, onClose }: Props) {
                   <Glasses className="h-4 w-4" />
                   Dispensing ({rxItems.length} Rx item{rxItems.length !== 1 ? "s" : ""})
                 </h3>
-                {rxItems.map((item: any) => (
+                {rxItems.map((item: OrderItemRow) => (
                   <DispensingCard key={item.id} item={item} />
                 ))}
               </div>
@@ -314,7 +339,7 @@ export function OrderDetailSheet({ orderId, onClose }: Props) {
                 <Package className="h-4 w-4" />
                 All Items
               </h3>
-              {(order.order_items ?? []).map((item: any) => {
+              {(order.order_items ?? []).map((item: OrderItemRow) => {
                 const hasLens = item.lens_type && item.lens_type !== "frame_only";
                 return (
                   <div key={item.id} className="flex gap-3 items-start">

@@ -79,7 +79,7 @@ export const ECMSImportDialog = ({ open, onOpenChange }: ECMSImportDialogProps) 
       const workbook = new ExcelJS.Workbook();
       const fileName = uploadedFile.name.toLowerCase();
       if (fileName.endsWith(".csv")) {
-        await workbook.csv.read(new Blob([arrayBuffer]).stream() as any);
+        await workbook.csv.read(new Blob([arrayBuffer]).stream() as unknown as Parameters<typeof workbook.csv.read>[0]);
       } else {
         await workbook.xlsx.load(arrayBuffer);
       }
@@ -96,10 +96,10 @@ export const ECMSImportDialog = ({ open, onOpenChange }: ECMSImportDialogProps) 
       });
 
       // Convert rows to array of objects (same format as xlsx utils.sheet_to_json)
-      const jsonData: Record<string, any>[] = [];
+      const jsonData: Record<string, unknown>[] = [];
       worksheet.eachRow({ includeEmpty: false }, (row, rowNumber) => {
         if (rowNumber === 1) return; // skip header
-        const rowObj: Record<string, any> = {};
+        const rowObj: Record<string, unknown> = {};
         extractedHeaders.forEach((header, idx) => {
           const cell = row.getCell(idx + 1);
           rowObj[header] = cell.value ?? "";

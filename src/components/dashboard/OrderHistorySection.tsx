@@ -173,7 +173,7 @@ export const OrderHistorySection = ({ userId }: OrderHistorySectionProps) => {
                   </Button>
                   {/* Fitting button — only when Rx items still need fitting */}
                   {order.order_items?.some(
-                    (i: any) => i.requires_fitting && !i.fitting_booked
+                    (i) => i.requires_fitting && !i.fitting_booked
                   ) && (
                     <Button
                       size="sm"

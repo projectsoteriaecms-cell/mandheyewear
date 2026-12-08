@@ -111,7 +111,7 @@ export const useUpdateOrderStatus = () => {
         tracking_number: order.tracking_number || trackingNumber,
         estimated_delivery_date: order.estimated_delivery_date || estimatedDeliveryDate,
         logistics_partner: order.logistics_partner || logisticsPartner,
-        items: (order.order_items || []).map((oi: any) => ({
+        items: (order.order_items || []).map((oi) => ({
           product_name: oi.products?.name || "Product",
           quantity: oi.quantity,
           price: oi.price_at_purchase,

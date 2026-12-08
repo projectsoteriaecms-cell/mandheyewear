@@ -14,6 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { ImageStatsCards, ImageFilterBar, SelectionActionBar } from "./product-images";
 import { ShotGalleryModal } from "@/components/admin/products/ShotGalleryModal";
 import { RoleGuard } from "@/modules/auth";
+import { errorMessage } from "@/lib/supabase-errors";
 
 const ITEM_TYPE_LABELS: Record<string, string> = {
   frames: "Frames",
@@ -81,7 +82,7 @@ const ProductImages = () => {
 
   const itemTypeOptions = useMemo(() => {
     if (serverCategoryStats && serverCategoryStats.length > 0) {
-      return serverCategoryStats.map((stat: any) => ({
+      return serverCategoryStats.map((stat) => ({
         type: stat.item_type || "other",
         label: ITEM_TYPE_LABELS[stat.item_type] || stat.item_type || "Other",
         count: stat.total || 0,
@@ -317,9 +318,9 @@ const ProductImages = () => {
                       queryClient.invalidateQueries({ queryKey: ["admin-products"] });
                       queryClient.invalidateQueries({ queryKey: ["product-image-stats"] });
                     }
-                  } catch (e: any) {
+                  } catch (e) {
                     toast.dismiss(t);
-                    toast.error(e?.message || "Failed to link anchors");
+                    toast.error(errorMessage(e, "Failed to link anchors"));
                   }
                 }}
               >

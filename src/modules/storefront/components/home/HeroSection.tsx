@@ -146,7 +146,7 @@ export const HeroSection = () => {
         .eq("is_active", true)
         .order("display_order")
         .limit(6);
-      return (data || []).filter((d: any) => d.product) as SlideshowProduct[];
+      return (data || []).filter((d) => d.product) as SlideshowProduct[];
     },
     staleTime: 60_000,
   });

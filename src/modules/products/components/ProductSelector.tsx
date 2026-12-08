@@ -175,7 +175,7 @@ export const ProductSelector = ({ onSelect, isLoading }: ProductSelectorProps) =
 
         {/* Filter Dropdowns */}
         <div className="grid grid-cols-2 gap-2">
-          <Select value={filterStatus} onValueChange={(v) => setFilterStatus(v as any)}>
+          <Select value={filterStatus} onValueChange={(v) => setFilterStatus(v as typeof filterStatus)}>
             <SelectTrigger>
               <SelectValue />
             </SelectTrigger>

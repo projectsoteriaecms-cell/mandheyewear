@@ -4,7 +4,7 @@
  * No circular dependencies: auth → products → orders, never backwards.
  */
 
-type EventListener<T = any> = (payload: T) => void | Promise<void>;
+type EventListener<T = unknown> = (payload: T) => void | Promise<void>;
 
 interface EventRegistry {
   [eventKey: string]: Set<EventListener>;
