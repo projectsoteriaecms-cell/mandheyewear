@@ -140,7 +140,7 @@ export function useCampaignSendStatus(
     enabled:   !!campaignId,
     staleTime: 0,
     refetchInterval: (query) => {
-      const status = (query.state.data as any)?.status as CampaignStatus | undefined;
+      const status = (query.state.data as { status?: CampaignStatus } | undefined)?.status;
       return status === "running" ? 3_000 : 30_000;
     },
     queryFn: async () => {
@@ -160,7 +160,7 @@ export function useCampaignSendStatus(
     enabled:   !!campaignId,
     staleTime: 0,
     refetchInterval: (query) => {
-      const completed = !!(query.state.data as any)?.completed_at;
+      const completed = !!(query.state.data as { completed_at?: string | null } | undefined)?.completed_at;
       return completed ? 30_000 : 3_000;
     },
     queryFn: async () => {
